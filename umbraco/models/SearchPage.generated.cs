@@ -50,6 +50,13 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		// properties
 
 		///<summary>
+		/// Items Per Page: If empty, 10 are shown.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
+		[ImplementPropertyType("itemsPerPage")]
+		public virtual int ItemsPerPage => this.Value<int>(_publishedValueFallback, "itemsPerPage");
+
+		///<summary>
 		/// Hide from menu
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]

@@ -1,0 +1,12 @@
+@using POC.Controllers
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    var searchLabel = Umbraco.GetDictionaryValueOrDefault("Search", "Search");
+    var placeholder = Umbraco.GetDictionaryValueOrDefault("SearchPlaceholder", "Search news and events...");
+}
+
+@using (Html.BeginUmbracoForm<SearchController>(nameof(SearchController.Submit), null, new { @class = "d-flex gap-2 my-2 my-lg-0 mx-lg-3", role = "search" }))
+{
+    <input class="form-control form-control-sm" type="search" name="searchText" value="@Context.Request.Query["q"]" placeholder="@placeholder" aria-label="@searchLabel" maxlength="100" required />
+    <button class="btn btn-accent btn-sm" type="submit">@searchLabel</button>
+}

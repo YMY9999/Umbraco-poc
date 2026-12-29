@@ -1,6 +1,29 @@
-﻿@using Umbraco.Cms.Web.Common.PublishedModels;
-@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.SearchPage>
-@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<POC.Models.SearchPageViewModel>
 @{
-	Layout = null;
+    Layout = "mainLayout.cshtml";
 }
+
+<section class="container py-5">
+    <h1 class="mb-4">@Umbraco.GetDictionaryValueOrDefault("SearchResults", "Search results")</h1>
+
+    @if (!string.IsNullOrEmpty(Model.SearchText))
+    {
+        <p class="lead">"@Model.SearchText" (@Model.Pager.TotalItems)</p>
+    }
+
+    @if (Model.Results.Count > 0)
+    {
+        <div class="row g-4">
+            @foreach (var card in Model.Results)
+            {
+                @await Html.PartialAsync("_Card", card)
+            }
+        </div>
+
+        @await Html.PartialAsync("_Pager", Model.Pager)
+    }
+    else if (!string.IsNullOrEmpty(Model.SearchText))
+    {
+        <p>@Umbraco.GetDictionaryValueOrDefault("NoResults", "No results found")</p>
+    }
+</section>

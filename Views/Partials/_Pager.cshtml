@@ -1,0 +1,46 @@
+@using POC.Models
+@using Microsoft.AspNetCore.Http.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Pager>
+@{
+    var firstShown = Math.Max(1, Model.CurrentPage - 2);
+    var lastShown = Math.Min(Model.TotalPages, Model.CurrentPage + 2);
+
+    // Keeps the rest of the address, such as the search text and filters, when changing page.
+    string PageUrl(int page)
+    {
+        var query = Context.Request.Query
+            .Where(x => x.Key != Pager.QueryKey)
+            .SelectMany(x => x.Value, (x, value) => KeyValuePair.Create(x.Key, value ?? string.Empty));
+
+        return new QueryBuilder(query) { { Pager.QueryKey, page.ToString() } }.ToString();
+    }
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="mt-5" aria-label="Pagination">
+        <ul class="pagination justify-content-center">
+            @if (Model.CurrentPage > 1)
+            {
+                <li class="page-item"><a class="page-link" rel="prev" href="@PageUrl(Model.CurrentPage - 1)">@Umbraco.GetDictionaryValueOrDefault("Previous", "Previous")</a></li>
+            }
+
+            @for (var number = firstShown; number <= lastShown; number++)
+            {
+                if (number == Model.CurrentPage)
+                {
+                    <li class="page-item active" aria-current="page"><span class="page-link">@number</span></li>
+                }
+                else
+                {
+                    <li class="page-item"><a class="page-link" href="@PageUrl(number)">@number</a></li>
+                }
+            }
+
+            @if (Model.CurrentPage < Model.TotalPages)
+            {
+                <li class="page-item"><a class="page-link" rel="next" href="@PageUrl(Model.CurrentPage + 1)">@Umbraco.GetDictionaryValueOrDefault("Next", "Next")</a></li>
+            }
+        </ul>
+    </nav>
+}
