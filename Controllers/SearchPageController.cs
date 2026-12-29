@@ -83,17 +83,10 @@ public class SearchPageController : RenderController
 
         var results = query.Execute(QueryOptions.SkipTake(pager.Skip, pager.PageSize))
             .Select(x => UmbracoContext.Content?.GetById(int.Parse(x.Id, CultureInfo.InvariantCulture)))
-            .Select(ToCard)
-            .OfType<CardViewModel>()
+            .OfType<IArticleContent>()
+            .Select(x => x.ToCard())
             .ToList();
 
         return (results, pager);
     }
-
-    private static CardViewModel? ToCard(IPublishedContent? content) => content switch
-    {
-        NewsItem x => new CardViewModel(x.Name, x.Url(), x.MainImage?.GetCropUrl(width: 600, height: 340), x.Summary, x.PublishedDate),
-        EventItem x => new CardViewModel(x.Name, x.Url(), x.MainImage?.GetCropUrl(width: 600, height: 340), x.Summary, x.EventDate),
-        _ => null
-    };
 }

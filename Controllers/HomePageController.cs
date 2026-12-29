@@ -11,7 +11,6 @@ namespace POC.Controllers;
 public class HomePageController : RenderController
 {
     private const int LatestCount = 3;
-    private const int DefaultSlideCount = 4;
     private readonly IPublishedValueFallback _fallback;
 
     public HomePageController(
@@ -36,32 +35,15 @@ public class HomePageController : RenderController
 
         // The editor turns the carousel on or off and sets how many slides it has (4 if empty).
         // Half of them are the latest news and half the latest events. An odd number gives news one more.
-        var slideCount = !homePage.ShowCarousel ? 0
-            : homePage.NumberOfSlides > 0 ? homePage.NumberOfSlides
-            : DefaultSlideCount;
+        var slideCount = homePage.SlideCount();
         var eventSlideCount = slideCount / 2;
         var newsSlideCount = slideCount - eventSlideCount;
 
-        var newsSlides = news.Take(newsSlideCount)
-            .Select(x => new FeaturedSlide(x.Name, x.Url(), x.MainImage?.GetCropUrl(width: 1600, height: 600)));
-        var eventSlides = events.Take(eventSlideCount)
-            .Select(x => new FeaturedSlide(x.Name, x.Url(), x.MainImage?.GetCropUrl(width: 1600, height: 600)));
-
-        var latestNews = news
-            .Take(LatestCount)
-            .Select(x => new CardViewModel(x.Name, x.Url(), x.MainImage?.GetCropUrl(width: 600, height: 340), x.Summary, x.PublishedDate))
-            .ToList();
-
-        var latestEvents = events
-            .Take(LatestCount)
-            .Select(x => new CardViewModel(x.Name, x.Url(), x.MainImage?.GetCropUrl(width: 600, height: 340), x.Summary, x.EventDate))
-            .ToList();
-
         var model = new HomePageViewModel(homePage, _fallback)
         {
-            FeaturedSlides = newsSlides.Concat(eventSlides).ToList(),
-            LatestNews = latestNews,
-            LatestEvents = latestEvents,
+            FeaturedSlides = news.LatestSlides(newsSlideCount).Concat(events.LatestSlides(eventSlideCount)).ToList(),
+            LatestNews = news.Take(LatestCount).Select(x => x.ToCard()).ToList(),
+            LatestEvents = events.Take(LatestCount).Select(x => x.ToCard()).ToList(),
             NewsListingUrl = newsListing?.Url(),
             EventsListingUrl = eventsListing?.Url()
         };

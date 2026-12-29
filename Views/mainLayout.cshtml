@@ -10,13 +10,21 @@
       var otherCulture = isArabic ? "en-US" : "ar-EG";
       var otherLanguageText = isArabic ? "English" : "العربية";
       var hasOtherLanguage = Model.Cultures.ContainsKey(otherCulture);
+
+      var seo = Model as ISeoSettings;
+      var pageTitle = string.IsNullOrWhiteSpace(seo?.MetaTitle) ? Model.Name : seo.MetaTitle;
+      var pageDescription = string.IsNullOrWhiteSpace(seo?.MetaDescription) ? (Model as IArticleContent)?.Summary : seo.MetaDescription;
   }
   <!DOCTYPE html>
   <html lang="@culture.TwoLetterISOLanguageName" dir="@(isArabic ? "rtl" : "ltr")">
   <head>
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <title>@Model.Name</title>
+      <title>@pageTitle</title>
+      @if (!string.IsNullOrWhiteSpace(pageDescription))
+      {
+          <meta name="description" content="@pageDescription" />
+      }
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/@bootstrapFile" />
       <link rel="stylesheet" href="/css/site.css" />
   </head>

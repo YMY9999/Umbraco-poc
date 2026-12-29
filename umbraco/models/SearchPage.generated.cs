@@ -20,7 +20,7 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 {
 	/// <summary>Search Page</summary>
 	[PublishedModel("searchPage")]
-	public partial class SearchPage : PublishedContentModel
+	public partial class SearchPage : PublishedContentModel, IListingSettings, ISeoSettings
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -50,17 +50,33 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		// properties
 
 		///<summary>
-		/// Items Per Page: If empty, 10 are shown.
-		///</summary>
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
-		[ImplementPropertyType("itemsPerPage")]
-		public virtual int ItemsPerPage => this.Value<int>(_publishedValueFallback, "itemsPerPage");
-
-		///<summary>
 		/// Hide from menu
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
 		[ImplementPropertyType("umbracoNaviHide")]
 		public virtual bool UmbracoNaviHide => this.Value<bool>(_publishedValueFallback, "umbracoNaviHide");
+
+		///<summary>
+		/// Items Per Page
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
+		[ImplementPropertyType("itemsPerPage")]
+		public virtual int ItemsPerPage => global::Umbraco.Cms.Web.Common.PublishedModels.ListingSettings.GetItemsPerPage(this, _publishedValueFallback);
+
+		///<summary>
+		/// Meta Description
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("metaDescription")]
+		public virtual string MetaDescription => global::Umbraco.Cms.Web.Common.PublishedModels.SeoSettings.GetMetaDescription(this, _publishedValueFallback);
+
+		///<summary>
+		/// Meta Title
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("metaTitle")]
+		public virtual string MetaTitle => global::Umbraco.Cms.Web.Common.PublishedModels.SeoSettings.GetMetaTitle(this, _publishedValueFallback);
 	}
 }

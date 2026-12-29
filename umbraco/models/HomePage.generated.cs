@@ -20,7 +20,7 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 {
 	/// <summary>Home Page</summary>
 	[PublishedModel("homePage")]
-	public partial class HomePage : PublishedContentModel
+	public partial class HomePage : PublishedContentModel, ICarouselSettings, ISeoSettings
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -74,17 +74,33 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		public virtual string BannerTitle => this.Value<string>(_publishedValueFallback, "bannerTitle");
 
 		///<summary>
-		/// Number Of Slides: Total slides: half latest news, half latest events. If empty, 4 are shown.
+		/// Number Of Slides
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
 		[ImplementPropertyType("numberOfSlides")]
-		public virtual int NumberOfSlides => this.Value<int>(_publishedValueFallback, "numberOfSlides");
+		public virtual int NumberOfSlides => global::Umbraco.Cms.Web.Common.PublishedModels.CarouselSettings.GetNumberOfSlides(this, _publishedValueFallback);
 
 		///<summary>
-		/// Show Carousel: Turn the carousel on or off.
+		/// Show Carousel
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
 		[ImplementPropertyType("showCarousel")]
-		public virtual bool ShowCarousel => this.Value<bool>(_publishedValueFallback, "showCarousel");
+		public virtual bool ShowCarousel => global::Umbraco.Cms.Web.Common.PublishedModels.CarouselSettings.GetShowCarousel(this, _publishedValueFallback);
+
+		///<summary>
+		/// Meta Description
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("metaDescription")]
+		public virtual string MetaDescription => global::Umbraco.Cms.Web.Common.PublishedModels.SeoSettings.GetMetaDescription(this, _publishedValueFallback);
+
+		///<summary>
+		/// Meta Title
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("metaTitle")]
+		public virtual string MetaTitle => global::Umbraco.Cms.Web.Common.PublishedModels.SeoSettings.GetMetaTitle(this, _publishedValueFallback);
 	}
 }

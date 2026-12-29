@@ -20,7 +20,7 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 {
 	/// <summary>News Listing</summary>
 	[PublishedModel("newsListing")]
-	public partial class NewsListing : PublishedContentModel
+	public partial class NewsListing : PublishedContentModel, ICarouselSettings, IListingSettings, ISeoSettings
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -50,24 +50,40 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		// properties
 
 		///<summary>
-		/// Items Per Page: How many news items to show on each page. If empty, 10 are shown.
-		///</summary>
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
-		[ImplementPropertyType("itemsPerPage")]
-		public virtual int ItemsPerPage => this.Value<int>(_publishedValueFallback, "itemsPerPage");
-
-		///<summary>
-		/// Number Of Slides: How many of the latest news to show. If empty, 4 are shown.
+		/// Number Of Slides
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
 		[ImplementPropertyType("numberOfSlides")]
-		public virtual int NumberOfSlides => this.Value<int>(_publishedValueFallback, "numberOfSlides");
+		public virtual int NumberOfSlides => global::Umbraco.Cms.Web.Common.PublishedModels.CarouselSettings.GetNumberOfSlides(this, _publishedValueFallback);
 
 		///<summary>
-		/// Show Carousel: Turn the carousel on or off.
+		/// Show Carousel
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
 		[ImplementPropertyType("showCarousel")]
-		public virtual bool ShowCarousel => this.Value<bool>(_publishedValueFallback, "showCarousel");
+		public virtual bool ShowCarousel => global::Umbraco.Cms.Web.Common.PublishedModels.CarouselSettings.GetShowCarousel(this, _publishedValueFallback);
+
+		///<summary>
+		/// Items Per Page
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
+		[ImplementPropertyType("itemsPerPage")]
+		public virtual int ItemsPerPage => global::Umbraco.Cms.Web.Common.PublishedModels.ListingSettings.GetItemsPerPage(this, _publishedValueFallback);
+
+		///<summary>
+		/// Meta Description
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("metaDescription")]
+		public virtual string MetaDescription => global::Umbraco.Cms.Web.Common.PublishedModels.SeoSettings.GetMetaDescription(this, _publishedValueFallback);
+
+		///<summary>
+		/// Meta Title
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("metaTitle")]
+		public virtual string MetaTitle => global::Umbraco.Cms.Web.Common.PublishedModels.SeoSettings.GetMetaTitle(this, _publishedValueFallback);
 	}
 }
