@@ -6,6 +6,10 @@
 <section class="container py-5">
     <h1 class="mb-4">@Umbraco.GetDictionaryValueOrDefault("SearchResults", "Search results")</h1>
 
+    <div class="mb-5">
+        @await Html.PartialAsync("_SearchForm")
+    </div>
+
     @if (!string.IsNullOrEmpty(Model.SearchText))
     {
         <p class="lead">"@Model.SearchText" (@Model.Pager.TotalItems)</p>

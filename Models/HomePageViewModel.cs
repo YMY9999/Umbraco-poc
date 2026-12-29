@@ -10,6 +10,7 @@ public class HomePageViewModel : HomePage
     {
     }
 
+    public IReadOnlyList<FeaturedSlide> FeaturedSlides { get; init; } = [];
     public IReadOnlyList<CardViewModel> LatestNews { get; init; } = [];
     public IReadOnlyList<CardViewModel> LatestEvents { get; init; } = [];
     public string? NewsListingUrl { get; init; }

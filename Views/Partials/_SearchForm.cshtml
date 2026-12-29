@@ -5,8 +5,9 @@
     var placeholder = Umbraco.GetDictionaryValueOrDefault("SearchPlaceholder", "Search news and events...");
 }
 
-@using (Html.BeginUmbracoForm<SearchController>(nameof(SearchController.Submit), null, new { @class = "d-flex gap-2 my-2 my-lg-0 mx-lg-3", role = "search" }))
+@using (Html.BeginUmbracoForm<SearchController>(nameof(SearchController.Submit), null, new { @class = "search-bar", role = "search" }))
 {
-    <input class="form-control form-control-sm" type="search" name="searchText" value="@Context.Request.Query["q"]" placeholder="@placeholder" aria-label="@searchLabel" maxlength="100" required />
-    <button class="btn btn-accent btn-sm" type="submit">@searchLabel</button>
+    <svg class="search-bar-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 5 5" /></svg>
+    <input class="search-bar-input" type="search" name="searchText" value="@Context.Request.Query["q"]" placeholder="@placeholder" aria-label="@searchLabel" maxlength="100" required />
+    <button class="btn btn-accent search-bar-button" type="submit">@searchLabel</button>
 }

@@ -4,7 +4,7 @@
       var bannerImageUrl = Model.BannerImage?.GetCropUrl(width: 1600, height: 600);
   }
 
-  <section class="home-banner">
+  <section class="home-banner home-hero">
       @if (!string.IsNullOrEmpty(bannerImageUrl))
       {
           <img class="home-banner-image" src="@bannerImageUrl" alt="" />
@@ -14,14 +14,17 @@
           <div class="container">
               <h1>@Model.BannerTitle</h1>
 
-              @if (!string.IsNullOrEmpty(Model.BannerLink?.Url))
-              {
-                  <a class="btn btn-accent btn-lg" href="@Model.BannerLink.Url"
-  target="@Model.BannerLink.Target">@Model.BannerLink.Name</a>
-              }
+              @await Html.PartialAsync("_SearchForm")
           </div>
       </div>
   </section>
+
+@if (Model.FeaturedSlides.Count > 0)
+{
+    <section class="container pt-5">
+        @await Html.PartialAsync("_FeaturedCarousel", Model.FeaturedSlides)
+    </section>
+}
 
 @if (Model.LatestNews.Count > 0)
 {
