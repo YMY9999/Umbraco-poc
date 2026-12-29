@@ -1,0 +1,14 @@
+:root { --brand: #1e3a5f; --accent: #f2a33a; }
+
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+
+.site-header, .site-footer { background: var(--brand); color: #fff; }
+.site-brand { color: #fff; font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+
+.home-banner { position: relative; min-height: 420px; display: flex; align-items: flex-end; background: #222; overflow: hidden; }
+.home-banner-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.home-banner-content { position: relative; width: 100%; padding: 3rem 0; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .75)); }
+
+.btn-accent { background: var(--accent); color: #1b1b1b; font-weight: 600; }
+.btn-accent:hover, .btn-accent:focus-visible { background: #d98a1f; color: #1b1b1b; }

@@ -1,0 +1,24 @@
+﻿ @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<HomePage>
+  @{
+      Layout = "mainLayout.cshtml";
+      var bannerImageUrl = Model.BannerImage?.GetCropUrl(width: 1600, height: 600);
+  }
+
+  <section class="home-banner">
+      @if (!string.IsNullOrEmpty(bannerImageUrl))
+      {
+          <img class="home-banner-image" src="@bannerImageUrl" alt="" />
+      }
+
+      <div class="home-banner-content">
+          <div class="container">
+              <h1>@Model.BannerTitle</h1>
+
+              @if (!string.IsNullOrEmpty(Model.BannerLink?.Url))
+              {
+                  <a class="btn btn-accent btn-lg" href="@Model.BannerLink.Url"
+  target="@Model.BannerLink.Target">@Model.BannerLink.Name</a>
+              }
+          </div>
+      </div>
+  </section>
