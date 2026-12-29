@@ -1,4 +1,4 @@
-﻿ @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<HomePage>
+﻿ @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<POC.Models.HomePageViewModel>
   @{
       Layout = "mainLayout.cshtml";
       var bannerImageUrl = Model.BannerImage?.GetCropUrl(width: 1600, height: 600);
@@ -22,3 +22,35 @@
           </div>
       </div>
   </section>
+
+@if (Model.LatestNews.Count > 0)
+{
+    <section class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>@Umbraco.GetDictionaryValueOrDefault("LatestNews", "Latest News")</h2>
+            <a href="@Model.NewsListingUrl">@Umbraco.GetDictionaryValueOrDefault("ViewAll", "View all")</a>
+        </div>
+        <div class="row g-4">
+            @foreach (var card in Model.LatestNews)
+            {
+                @await Html.PartialAsync("_Card", card)
+            }
+        </div>
+    </section>
+}
+
+@if (Model.LatestEvents.Count > 0)
+{
+    <section class="container pb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>@Umbraco.GetDictionaryValueOrDefault("LatestEvents", "Latest Events")</h2>
+            <a href="@Model.EventsListingUrl">@Umbraco.GetDictionaryValueOrDefault("ViewAll", "View all")</a>
+        </div>
+        <div class="row g-4">
+            @foreach (var card in Model.LatestEvents)
+            {
+                @await Html.PartialAsync("_Card", card)
+            }
+        </div>
+    </section>
+}

@@ -1,0 +1,16 @@
+﻿  @using System.Globalization
+  @model POC.Models.CardViewModel
+
+  <div class="col-md-6 col-lg-4">
+      <a class="card content-card h-100" href="@Model.Url">
+          @if (!string.IsNullOrEmpty(Model.ImageUrl))
+          {
+              <img class="card-img-top" src="@Model.ImageUrl" alt="" loading="lazy" />
+          }
+          <div class="card-body">
+              <p class="content-card-date">@Model.Date.ToString("d MMMM yyyy", CultureInfo.CurrentCulture)</p>
+              <h3 class="h5">@Model.Title</h3>
+              <p class="mb-0">@Model.Summary</p>
+          </div>
+      </a>
+  </div>
