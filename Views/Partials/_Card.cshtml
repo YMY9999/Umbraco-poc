@@ -1,16 +1,22 @@
-﻿  @using System.Globalization
-  @model POC.Models.CardViewModel
+@using System.Globalization
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<POC.Models.CardViewModel>
 
-  <div class="col-md-6 col-lg-4">
-      <a class="card content-card h-100" href="@Model.Url">
-          @if (!string.IsNullOrEmpty(Model.ImageUrl))
-          {
-              <img class="card-img-top" src="@Model.ImageUrl" alt="" loading="lazy" />
-          }
-          <div class="card-body">
-              <p class="content-card-date">@Model.Date.ToString("d MMMM yyyy", CultureInfo.CurrentCulture)</p>
-              <h3 class="h5">@Model.Title</h3>
-              <p class="mb-0">@Model.Summary</p>
-          </div>
-      </a>
-  </div>
+<div class="col-md-6 col-lg-4">
+    <a class="card content-card h-100" href="@Model.Url">
+        <div class="content-card-media">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="" loading="lazy" />
+            }
+            <time class="content-card-badge" datetime="@Model.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">
+                <strong>@Model.Date.Day</strong>
+                <span>@Model.Date.ToString("MMM yyyy", CultureInfo.CurrentCulture)</span>
+            </time>
+        </div>
+        <div class="card-body">
+            <h3 class="h5">@Model.Title</h3>
+            <p class="content-card-summary">@Model.Summary</p>
+            <span class="content-card-more">@Umbraco.GetDictionaryValueOrDefault("ReadMore", "Read more")</span>
+        </div>
+    </a>
+</div>

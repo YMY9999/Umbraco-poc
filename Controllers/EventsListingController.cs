@@ -43,9 +43,9 @@ public class EventsListingController : RenderController
         var pager = new Pager(Request.Query[Pager.QueryKey], eventsListing.ItemsPerPage, events.Count);
 
         // 3. The carousel shows the latest events. The editor turns it on or off and sets how many slides it has (4 if empty).
-        //    It is also hidden while filtering and on page 2 onwards, so visitors see their results straight away.
+        //    It is also hidden while filtering, so visitors see their results straight away.
         var slideCount = eventsListing.NumberOfSlides > 0 ? eventsListing.NumberOfSlides : DefaultSlideCount;
-        var showCarousel = eventsListing.ShowCarousel && !(dateFilter.IsActive || words.Length > 0) && pager.CurrentPage == 1;
+        var showCarousel = eventsListing.ShowCarousel && !(dateFilter.IsActive || words.Length > 0);
         var slides = showCarousel
             ? (eventsListing.Children<EventItem>() ?? [])
                 .OrderByDescending(x => x.PublishedDate)

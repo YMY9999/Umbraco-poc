@@ -39,9 +39,9 @@ public class NewsListingController : RenderController
         var pager = new Pager(Request.Query[Pager.QueryKey], newsListing.ItemsPerPage, news.Count);
 
         // 3. The carousel shows the latest news. The editor turns it on or off and sets how many slides it has (4 if empty).
-        //    It is also hidden while filtering and on page 2 onwards, so visitors see their results straight away.
+        //    It is also hidden while filtering, so visitors see their results straight away.
         var slideCount = newsListing.NumberOfSlides > 0 ? newsListing.NumberOfSlides : DefaultSlideCount;
-        var showCarousel = newsListing.ShowCarousel && !dateFilter.IsActive && pager.CurrentPage == 1;
+        var showCarousel = newsListing.ShowCarousel && !dateFilter.IsActive;
         var slides = showCarousel
             ? (newsListing.Children<NewsItem>() ?? [])
                 .OrderByDescending(x => x.PublishedDate)

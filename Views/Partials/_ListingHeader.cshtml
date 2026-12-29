@@ -1,0 +1,17 @@
+@using Umbraco.Cms.Core.Models.PublishedContent
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    var home = Model.AncestorOrSelf<HomePage>();
+}
+
+<header class="listing-header">
+    <div class="container">
+        <nav aria-label="Breadcrumb">
+            <ol class="listing-breadcrumb">
+                <li><a href="@home?.Url()">@home?.Name</a></li>
+                <li aria-current="page">@Model.Name</li>
+            </ol>
+        </nav>
+        <h1>@Model.Name</h1>
+    </div>
+</header>
