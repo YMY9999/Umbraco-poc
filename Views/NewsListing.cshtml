@@ -1,6 +1,37 @@
-﻿@using Umbraco.Cms.Web.Common.PublishedModels;
-@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.NewsListing>
-@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<POC.Models.NewsListingViewModel>
 @{
-	Layout = null;
+    Layout = "mainLayout.cshtml";
 }
+
+<section class="container py-5">
+    <h1 class="mb-4">@Model.Name</h1>
+
+    <form class="row g-3 align-items-end mb-5" method="get" action="@Model.Url()">
+        @await Html.PartialAsync("_DateFilter", Model.DateFilter)
+
+        <div class="col-sm-auto">
+            <button class="btn btn-accent" type="submit">@Umbraco.GetDictionaryValueOrDefault("Filter", "Filter")</button>
+
+            @if (Model.DateFilter.IsActive)
+            {
+                <a class="btn btn-outline-secondary" href="@Model.Url()">@Umbraco.GetDictionaryValueOrDefault("ClearFilter", "Clear")</a>
+            }
+        </div>
+    </form>
+
+    @if (Model.Items.Count > 0)
+    {
+        <div class="row g-4">
+            @foreach (var card in Model.Items)
+            {
+                @await Html.PartialAsync("_Card", card)
+            }
+        </div>
+
+        @await Html.PartialAsync("_Pager", Model.Pager)
+    }
+    else
+    {
+        <p>@Umbraco.GetDictionaryValueOrDefault("NoResults", "No results found")</p>
+    }
+</section>

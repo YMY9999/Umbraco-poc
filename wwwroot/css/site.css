@@ -18,3 +18,12 @@ main { flex: 1; }
 .content-card-date { margin-bottom: .5rem; color: var(--brand); font-size: .875rem; font-weight: 600; }
 
 .pagination { --bs-pagination-color: var(--brand); --bs-pagination-hover-color: var(--brand); --bs-pagination-active-bg: var(--brand); --bs-pagination-active-border-color: var(--brand); }
+
+.details-page { max-width: 900px; }
+
+.link-button { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem 1.1rem; border: 1px solid var(--brand); border-radius: 50rem; color: var(--brand); font-size: .9rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color .2s, color .2s; }
+.link-button:hover, .link-button:focus-visible { background: var(--brand); color: #fff; }
+.link-button-next::after { content: "\2192"; }
+.link-button-back::before { content: "\2190"; }
+[dir="rtl"] .link-button-next::after { content: "\2190"; }
+[dir="rtl"] .link-button-back::before { content: "\2192"; }

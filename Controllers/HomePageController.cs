@@ -10,7 +10,7 @@ namespace POC.Controllers;
 
 public class HomePageController : RenderController
 {
-    private const int LatestCount = 4;
+    private const int LatestCount = 3;
     private readonly IPublishedValueFallback _fallback;
 
     public HomePageController(

@@ -1,0 +1,11 @@
+@using System.Globalization
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<POC.Models.DateFilter>
+
+<div class="col-sm-auto">
+    <label class="form-label" for="from">@Umbraco.GetDictionaryValueOrDefault("FromDate", "From")</label>
+    <input class="form-control" type="date" id="from" name="from" value="@Model.From?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" />
+</div>
+<div class="col-sm-auto">
+    <label class="form-label" for="to">@Umbraco.GetDictionaryValueOrDefault("ToDate", "To")</label>
+    <input class="form-control" type="date" id="to" name="to" value="@Model.To?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" />
+</div>

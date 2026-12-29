@@ -1,5 +1,21 @@
-﻿@using Umbraco.Cms.Web.Common.PublishedModels;
-@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@using System.Globalization
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<NewsItem>
 @{
-	Layout = null;
+    Layout = "mainLayout.cshtml";
+    var imageUrl = Model.MainImage?.GetCropUrl(width: 1200, height: 500);
 }
+
+<article class="container details-page py-5">
+    <a class="link-button link-button-back" href="@Model.Parent()?.Url()">@Umbraco.GetDictionaryValueOrDefault("BackToList", "Back to list")</a>
+
+    <h1 class="mt-3">@Model.Name</h1>
+    <p class="content-card-date">@Model.PublishedDate.ToString("d MMMM yyyy", CultureInfo.CurrentCulture)</p>
+
+    @if (!string.IsNullOrEmpty(imageUrl))
+    {
+        <img class="img-fluid rounded mb-4" src="@imageUrl" alt="" />
+    }
+
+    <p class="lead">@Model.Summary</p>
+    @Model.BodyText
+</article>

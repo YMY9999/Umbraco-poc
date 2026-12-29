@@ -28,7 +28,7 @@
     <section class="container py-5">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2>@Umbraco.GetDictionaryValueOrDefault("LatestNews", "Latest News")</h2>
-            <a href="@Model.NewsListingUrl">@Umbraco.GetDictionaryValueOrDefault("ViewAll", "View all")</a>
+            <a class="link-button link-button-next" href="@Model.NewsListingUrl">@Umbraco.GetDictionaryValueOrDefault("ViewAll", "View all")</a>
         </div>
         <div class="row g-4">
             @foreach (var card in Model.LatestNews)
@@ -44,7 +44,7 @@
     <section class="container pb-5">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2>@Umbraco.GetDictionaryValueOrDefault("LatestEvents", "Latest Events")</h2>
-            <a href="@Model.EventsListingUrl">@Umbraco.GetDictionaryValueOrDefault("ViewAll", "View all")</a>
+            <a class="link-button link-button-next" href="@Model.EventsListingUrl">@Umbraco.GetDictionaryValueOrDefault("ViewAll", "View all")</a>
         </div>
         <div class="row g-4">
             @foreach (var card in Model.LatestEvents)
