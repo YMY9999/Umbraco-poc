@@ -22,14 +22,25 @@
   </head>
   <body>
       <header class="site-header">
-          <div class="container d-flex justify-content-between align-items-center py-3">
-              <a class="site-brand" href="@Model.Root()?.Url()">@Model.Root()?.Name</a>
+          <nav class="navbar navbar-expand-lg" data-bs-theme="dark">
+              <div class="container">
+                  <a class="navbar-brand site-brand" href="@Model.Root()?.Url()">POC Portal</a>
 
-              @if (hasOtherLanguage)
-              {
-                  <a class="btn btn-outline-light btn-sm" href="@Model.Url(otherCulture)">@otherLanguageText</a>
-              }
-          </div>
+                  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu"
+  aria-expanded="false" aria-label="Menu">
+                      <span class="navbar-toggler-icon"></span>
+                  </button>
+
+                  <div class="collapse navbar-collapse" id="mainMenu">
+                      @await Html.PartialAsync("_Navigation")
+
+                      @if (hasOtherLanguage)
+                      {
+                          <a class="btn btn-outline-light btn-sm" href="@Model.Url(otherCulture)">@otherLanguageText</a>
+                      }
+                  </div>
+              </div>
+          </nav>
       </header>
 
       <main>
