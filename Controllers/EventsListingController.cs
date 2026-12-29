@@ -12,6 +12,7 @@ namespace POC.Controllers;
 
 public class EventsListingController : RenderController
 {
+    private const int DefaultSlideCount = 4;
     private readonly IPublishedValueFallback _fallback;
 
     public EventsListingController(
@@ -41,12 +42,25 @@ public class EventsListingController : RenderController
         // 2. Work out the pages from what is left.
         var pager = new Pager(Request.Query[Pager.QueryKey], eventsListing.ItemsPerPage, events.Count);
 
-        // 3. Take only the items for the current page.
+        // 3. The carousel shows the latest events. The editor turns it on or off and sets how many slides it has (4 if empty).
+        //    It is also hidden while filtering and on page 2 onwards, so visitors see their results straight away.
+        var slideCount = eventsListing.NumberOfSlides > 0 ? eventsListing.NumberOfSlides : DefaultSlideCount;
+        var showCarousel = eventsListing.ShowCarousel && !(dateFilter.IsActive || words.Length > 0) && pager.CurrentPage == 1;
+        var slides = showCarousel
+            ? (eventsListing.Children<EventItem>() ?? [])
+                .OrderByDescending(x => x.PublishedDate)
+                .Take(slideCount)
+                .Select(x => new FeaturedSlide(x.Name, x.Url(), x.MainImage?.GetCropUrl(width: 1600, height: 600)))
+                .ToList()
+            : [];
+
+        // 4. Take only the items for the current page.
         var model = new EventsListingViewModel(eventsListing, _fallback)
         {
             DateFilter = dateFilter,
             SearchText = searchText,
             Pager = pager,
+            FeaturedSlides = slides,
             Items = events
                 .Skip(pager.Skip)
                 .Take(pager.PageSize)

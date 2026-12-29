@@ -10,6 +10,7 @@ public class EventsListingViewModel : EventsListing
     {
     }
 
+    public IReadOnlyList<FeaturedSlide> FeaturedSlides { get; init; } = [];
     public IReadOnlyList<CardViewModel> Items { get; init; } = [];
     public required Pager Pager { get; init; }
     public required DateFilter DateFilter { get; init; }

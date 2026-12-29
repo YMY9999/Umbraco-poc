@@ -17,12 +17,12 @@
 
     @if (Model.Results.Count > 0)
     {
-        <div class="row g-4">
-            @foreach (var card in Model.Results)
+        <ul class="search-results">
+            @foreach (var result in Model.Results)
             {
-                @await Html.PartialAsync("_Card", card)
+                @await Html.PartialAsync("_SearchResult", result)
             }
-        </div>
+        </ul>
 
         @await Html.PartialAsync("_Pager", Model.Pager)
     }

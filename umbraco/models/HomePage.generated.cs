@@ -72,5 +72,19 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("bannerTitle")]
 		public virtual string BannerTitle => this.Value<string>(_publishedValueFallback, "bannerTitle");
+
+		///<summary>
+		/// Number Of Slides: Total slides: half latest news, half latest events. If empty, 4 are shown.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
+		[ImplementPropertyType("numberOfSlides")]
+		public virtual int NumberOfSlides => this.Value<int>(_publishedValueFallback, "numberOfSlides");
+
+		///<summary>
+		/// Show Carousel: Turn the carousel on or off.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
+		[ImplementPropertyType("showCarousel")]
+		public virtual bool ShowCarousel => this.Value<bool>(_publishedValueFallback, "showCarousel");
 	}
 }

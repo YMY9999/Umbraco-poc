@@ -11,7 +11,7 @@ namespace POC.Controllers;
 public class HomePageController : RenderController
 {
     private const int LatestCount = 3;
-    private const int SlidesPerType = 2;
+    private const int DefaultSlideCount = 4;
     private readonly IPublishedValueFallback _fallback;
 
     public HomePageController(
@@ -26,17 +26,25 @@ public class HomePageController : RenderController
 
     public override IActionResult Index()
     {
-        var mediaCenter = CurrentPage!.FirstChild<MediaCenter>();
+        var homePage = (HomePage)CurrentPage!;
+        var mediaCenter = homePage.FirstChild<MediaCenter>();
         var newsListing = mediaCenter?.FirstChild<NewsListing>();
         var eventsListing = mediaCenter?.FirstChild<EventsListing>();
 
         var news = (newsListing?.Children<NewsItem>() ?? []).OrderByDescending(x => x.PublishedDate).ToList();
         var events = (eventsListing?.Children<EventItem>() ?? []).OrderByDescending(x => x.PublishedDate).ToList();
 
-        // The carousel shows the latest 2 news, then the latest 2 events.
-        var newsSlides = news.Take(SlidesPerType)
+        // The editor turns the carousel on or off and sets how many slides it has (4 if empty).
+        // Half of them are the latest news and half the latest events. An odd number gives news one more.
+        var slideCount = !homePage.ShowCarousel ? 0
+            : homePage.NumberOfSlides > 0 ? homePage.NumberOfSlides
+            : DefaultSlideCount;
+        var eventSlideCount = slideCount / 2;
+        var newsSlideCount = slideCount - eventSlideCount;
+
+        var newsSlides = news.Take(newsSlideCount)
             .Select(x => new FeaturedSlide(x.Name, x.Url(), x.MainImage?.GetCropUrl(width: 1600, height: 600)));
-        var eventSlides = events.Take(SlidesPerType)
+        var eventSlides = events.Take(eventSlideCount)
             .Select(x => new FeaturedSlide(x.Name, x.Url(), x.MainImage?.GetCropUrl(width: 1600, height: 600)));
 
         var latestNews = news
@@ -49,7 +57,7 @@ public class HomePageController : RenderController
             .Select(x => new CardViewModel(x.Name, x.Url(), x.MainImage?.GetCropUrl(width: 600, height: 340), x.Summary, x.EventDate))
             .ToList();
 
-        var model = new HomePageViewModel(CurrentPage!, _fallback)
+        var model = new HomePageViewModel(homePage, _fallback)
         {
             FeaturedSlides = newsSlides.Concat(eventSlides).ToList(),
             LatestNews = latestNews,

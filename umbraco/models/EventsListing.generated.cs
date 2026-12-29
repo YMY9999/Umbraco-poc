@@ -55,5 +55,19 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
 		[ImplementPropertyType("itemsPerPage")]
 		public virtual int ItemsPerPage => this.Value<int>(_publishedValueFallback, "itemsPerPage");
+
+		///<summary>
+		/// Number Of Slides: How many of the latest events to show. If empty, 4 are shown.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
+		[ImplementPropertyType("numberOfSlides")]
+		public virtual int NumberOfSlides => this.Value<int>(_publishedValueFallback, "numberOfSlides");
+
+		///<summary>
+		/// Show Carousel: Turn the carousel on or off.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.9.0+bc0250f")]
+		[ImplementPropertyType("showCarousel")]
+		public virtual bool ShowCarousel => this.Value<bool>(_publishedValueFallback, "showCarousel");
 	}
 }

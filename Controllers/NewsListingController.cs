@@ -11,6 +11,7 @@ namespace POC.Controllers;
 
 public class NewsListingController : RenderController
 {
+    private const int DefaultSlideCount = 4;
     private readonly IPublishedValueFallback _fallback;
 
     public NewsListingController(
@@ -37,11 +38,24 @@ public class NewsListingController : RenderController
         // 2. Work out the pages from what is left.
         var pager = new Pager(Request.Query[Pager.QueryKey], newsListing.ItemsPerPage, news.Count);
 
-        // 3. Take only the items for the current page.
+        // 3. The carousel shows the latest news. The editor turns it on or off and sets how many slides it has (4 if empty).
+        //    It is also hidden while filtering and on page 2 onwards, so visitors see their results straight away.
+        var slideCount = newsListing.NumberOfSlides > 0 ? newsListing.NumberOfSlides : DefaultSlideCount;
+        var showCarousel = newsListing.ShowCarousel && !dateFilter.IsActive && pager.CurrentPage == 1;
+        var slides = showCarousel
+            ? (newsListing.Children<NewsItem>() ?? [])
+                .OrderByDescending(x => x.PublishedDate)
+                .Take(slideCount)
+                .Select(x => new FeaturedSlide(x.Name, x.Url(), x.MainImage?.GetCropUrl(width: 1600, height: 600)))
+                .ToList()
+            : [];
+
+        // 4. Take only the items for the current page.
         var model = new NewsListingViewModel(newsListing, _fallback)
         {
             DateFilter = dateFilter,
             Pager = pager,
+            FeaturedSlides = slides,
             Items = news
                 .Skip(pager.Skip)
                 .Take(pager.PageSize)
