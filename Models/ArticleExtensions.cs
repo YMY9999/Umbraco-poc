@@ -10,8 +10,7 @@ public static class ArticleExtensions
         article.Url(),
         article.MainImage?.GetCropUrl(width: 600, height: 340),
         article.Summary,
-        // Events show the day they happen. Everything else shows the day it was published.
-        article is EventItem eventItem ? eventItem.EventDate : article.PublishedDate);
+        article.PublishedDate);
 
     public static FeaturedSlide ToSlide(this IArticleContent article) => new(
         article.Name,

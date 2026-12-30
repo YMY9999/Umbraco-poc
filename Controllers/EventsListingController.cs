@@ -31,11 +31,11 @@ public class EventsListingController : RenderController
         var searchText = Request.Query["q"].ToString().Trim();
         var words = searchText.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
-        // 1. Get all events, keep the ones that match the dates and the text, latest event date first.
+        // 1. Get all events, keep the ones that match the dates and the text, newest published first.
         var events = (eventsListing.Children<EventItem>() ?? [])
-            .Where(x => dateFilter.Matches(x.EventDate))
+            .Where(x => dateFilter.Matches(x.PublishedDate))
             .Where(x => ContainsAll(x, words))
-            .OrderByDescending(x => x.EventDate)
+            .OrderByDescending(x => x.PublishedDate)
             .ToList();
 
         // 2. Work out the pages from what is left.
