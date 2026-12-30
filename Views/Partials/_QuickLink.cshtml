@@ -1,0 +1,9 @@
+@inherits UmbracoViewPage<QuickLink>
+@{
+    if (string.IsNullOrWhiteSpace(Model.Link?.Url)) { return; }
+    var opensNewTab = Model.Link.Target == "_blank";
+}
+<a class="quick-link" href="@Model.Link.Url" target="@Model.Link.Target" rel="@(opensNewTab ? "noopener" : null)">
+    <span class="quick-link-icon" aria-hidden="true">@Model.Icon</span>
+    <span>@Model.Title</span>
+</a>

@@ -1,0 +1,14 @@
+@inherits UmbracoViewPage<ContentPage>
+@{
+    Layout = "mainLayout.cshtml";
+}
+
+<section class="listing-header">
+    <div class="container">
+        <h1>@Model.Name</h1>
+    </div>
+</section>
+
+<div class="container py-5">
+    @await Html.GetBlockGridHtmlAsync(Model.PageContent)
+</div>

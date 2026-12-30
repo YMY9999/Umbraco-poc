@@ -1,0 +1,7 @@
+@using Umbraco.Cms.Core.Models.Blocks
+@inherits UmbracoViewPage<BlockGridItem<TextBlock>>
+@if (!string.IsNullOrWhiteSpace(Model.Content.Heading))
+{
+    <h2>@Model.Content.Heading</h2>
+}
+@Model.Content.Text
