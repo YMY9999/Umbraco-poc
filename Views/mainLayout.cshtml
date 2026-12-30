@@ -11,6 +11,9 @@
       var otherLanguageText = isArabic ? "English" : "العربية";
       var hasOtherLanguage = Model.Cultures.ContainsKey(otherCulture);
 
+      var settings = Model.Root()?.FirstChild<SiteSettings>();
+      var siteName = string.IsNullOrWhiteSpace(settings?.SiteName) ? "POC Portal" : settings.SiteName;
+
       var seo = Model as ISeoSettings;
       var pageTitle = string.IsNullOrWhiteSpace(seo?.MetaTitle) ? Model.Name : seo.MetaTitle;
       var pageDescription = string.IsNullOrWhiteSpace(seo?.MetaDescription) ? (Model as IArticleContent)?.Summary : seo.MetaDescription;
@@ -32,7 +35,13 @@
       <header class="site-header">
           <nav class="navbar navbar-expand-lg" data-bs-theme="dark">
               <div class="container">
-                  <a class="navbar-brand site-brand" href="@Model.Root()?.Url()">POC Portal</a>
+                  <a class="navbar-brand site-brand" href="@Model.Root()?.Url()">
+                      @if (settings?.Logo is not null)
+                      {
+                          <img class="site-logo" src="@settings.Logo.GetCropUrl(height: 80)" alt="" />
+                      }
+                      @siteName
+                  </a>
 
                   <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu"
   aria-expanded="false" aria-label="Menu">
@@ -56,7 +65,13 @@
       </main>
 
       <footer class="site-footer">
-          <div class="container py-4 text-center">&copy; @DateTime.Now.Year.ToString(CultureInfo.InvariantCulture)</div>
+          <div class="container py-4 text-center">
+              <div>&copy; @DateTime.Now.Year.ToString(CultureInfo.InvariantCulture) @settings?.FooterText</div>
+              @if (!string.IsNullOrWhiteSpace(settings?.ContactEmail))
+              {
+                  <a class="site-footer-link" href="mailto:@settings.ContactEmail">@settings.ContactEmail</a>
+              }
+          </div>
       </footer>
 
       <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>

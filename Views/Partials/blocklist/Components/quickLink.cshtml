@@ -1,0 +1,11 @@
+@using Umbraco.Cms.Core.Models.Blocks
+@inherits UmbracoViewPage<BlockListItem<QuickLink>>
+@{
+    var block = Model.Content;
+    if (string.IsNullOrWhiteSpace(block.Link?.Url)) { return; }
+    var opensNewTab = block.Link.Target == "_blank";
+}
+<a class="quick-link" href="@block.Link.Url" target="@block.Link.Target" rel="@(opensNewTab ? "noopener" : null)">
+    <span class="quick-link-icon" aria-hidden="true">@block.Icon</span>
+    <span>@block.Title</span>
+</a>

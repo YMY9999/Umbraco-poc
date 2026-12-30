@@ -19,6 +19,14 @@
       </div>
   </section>
 
+@if (Model.QuickLinks?.Count > 0)
+{
+    <section class="container pt-5">
+        <h2 class="mb-4">@Umbraco.GetDictionaryValueOrDefault("QuickLinks", "Quick Links")</h2>
+        @await Html.GetBlockListHtmlAsync(Model.QuickLinks)
+    </section>
+}
+
 @if (Model.FeaturedSlides.Count > 0)
 {
     <section class="container pt-5">

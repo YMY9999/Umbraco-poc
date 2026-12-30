@@ -1,7 +1,7 @@
 ﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
   @{
       var home = Model.Root();
-      var menuItems = home?.Children()?.Where(x => x.IsVisible()) ?? [];
+      var menuItems = home?.Children()?.Where(x => x.IsVisible() && x is not SiteSettings) ?? [];
   }
 
   <ul class="navbar-nav me-auto">
