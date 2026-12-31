@@ -2,7 +2,7 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<EventItem>
 @{
     Layout = "mainLayout.cshtml";
-    var imageUrl = Model.MainImage?.GetCropUrl(width: 1200, height: 500);
+    var imageUrl = Model.MainImage?.GetCropUrl("details");
 }
 
 <article class="container details-page py-5">

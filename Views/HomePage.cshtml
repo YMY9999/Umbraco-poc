@@ -1,7 +1,7 @@
 ﻿ @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<POC.Models.HomePageViewModel>
   @{
       Layout = "mainLayout.cshtml";
-      var bannerImageUrl = Model.BannerImage?.GetCropUrl(width: 1600, height: 600);
+      var bannerImageUrl = Model.BannerImage?.GetCropUrl("banner");
   }
 
   <section class="home-banner home-hero">

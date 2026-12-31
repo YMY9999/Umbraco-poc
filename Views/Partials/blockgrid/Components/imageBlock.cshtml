@@ -3,7 +3,7 @@
 @if (Model.Content.Image is not null)
 {
     <figure class="grid-image">
-        <img src="@Model.Content.Image.GetCropUrl(width: 1200)" alt="" />
+        <img src="@Model.Content.Image.GetCropUrl("content")" alt="" />
         @if (!string.IsNullOrWhiteSpace(Model.Content.Caption))
         {
             <figcaption>@Model.Content.Caption</figcaption>

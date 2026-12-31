@@ -39,7 +39,7 @@
                   <a class="navbar-brand site-brand" href="@Model.Root()?.Url()">
                       @if (settings?.Logo is not null)
                       {
-                          <img class="site-logo" src="@settings.Logo.GetCropUrl(height: 80)" alt="" />
+                          <img class="site-logo" src="@settings.Logo.GetCropUrl("logo")" alt="" />
                       }
                       @siteName
                   </a>

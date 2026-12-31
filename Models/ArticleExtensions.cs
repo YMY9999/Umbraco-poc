@@ -8,14 +8,14 @@ public static class ArticleExtensions
     public static CardViewModel ToCard(this IArticleContent article) => new(
         article.Name,
         article.Url(),
-        article.MainImage?.GetCropUrl(width: 600, height: 340),
+        article.MainImage?.GetCropUrl("card"),
         article.Summary,
         article.PublishedDate);
 
     public static FeaturedSlide ToSlide(this IArticleContent article) => new(
         article.Name,
         article.Url(),
-        article.MainImage?.GetCropUrl(width: 1600, height: 600));
+        article.MainImage?.GetCropUrl("carousel"));
 
     public static IEnumerable<FeaturedSlide> LatestSlides(this IEnumerable<IArticleContent> articles, int count) =>
         articles.OrderByDescending(x => x.PublishedDate).Take(count).Select(x => x.ToSlide());
