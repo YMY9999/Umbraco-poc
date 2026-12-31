@@ -1,0 +1,31 @@
+@using Umbraco.Cms.Core.Security
+@using Umbraco.Cms.Web.Website.Controllers
+@inject IMemberManager MemberManager
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    var home = Model.Root();
+    var loginPage = home?.FirstChild<LoginPage>();
+    if (loginPage is null) { return; }
+
+    var member = await MemberManager.GetCurrentMemberAsync();
+}
+
+@if (member is null)
+{
+    <a class="btn btn-accent btn-sm login-button" href="@loginPage.Url()">@Umbraco.GetDictionaryValueOrDefault("Login", "Log in")</a>
+}
+else
+{
+    <div class="dropdown">
+        <button class="member-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="@member.Name" aria-label="@member.Name">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
+        </button>
+        <div class="dropdown-menu dropdown-menu-lg-end" data-bs-theme="light">
+            <div class="dropdown-header">@member.Name</div>
+            @using (Html.BeginUmbracoForm<UmbLoginStatusController>(nameof(UmbLoginStatusController.HandleLogout), new { RedirectUrl = home?.Url() }))
+            {
+                <button class="dropdown-item" type="submit">@Umbraco.GetDictionaryValueOrDefault("Logout", "Log out")</button>
+            }
+        </div>
+    </div>
+}

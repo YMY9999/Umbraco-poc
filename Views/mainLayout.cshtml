@@ -56,6 +56,8 @@
                       {
                           <a class="btn btn-outline-light btn-sm" href="@Model.Url(otherCulture)">@otherLanguageText</a>
                       }
+
+                      @await Html.PartialAsync("_MemberMenu")
                   </div>
               </div>
           </nav>

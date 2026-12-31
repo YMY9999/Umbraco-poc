@@ -1,6 +1,54 @@
-﻿@using Umbraco.Cms.Web.Common.PublishedModels;
-@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.LoginPage>
-@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@using Microsoft.AspNetCore.Http.Extensions
+@using Umbraco.Cms.Core.Security
+@using Umbraco.Cms.Web.Common.Models
+@using Umbraco.Cms.Web.Website.Controllers
+@inject IMemberManager MemberManager
+@inherits UmbracoViewPage<LoginPage>
 @{
-	Layout = null;
+    Layout = "mainLayout.cshtml";
+
+    var member = await MemberManager.GetCurrentMemberAsync();
+
+    // Umbraco also shows this page in place of a members-only page, at that page's own address.
+    var isLoginAddress = Context.Request.Path.Value?.TrimEnd('/') == Uri.UnescapeDataString(Model.Url()).TrimEnd('/');
+
+    // After login: go Home, or stay on the members-only page the visitor asked for.
+    var redirectUrl = isLoginAddress ? Model.Root()?.Url() : Context.Request.GetEncodedPathAndQuery();
 }
+
+<section class="listing-header">
+    <div class="container">
+        <h1>@Model.Name</h1>
+    </div>
+</section>
+
+<div class="container py-5">
+    <div class="login-card">
+        @if (member is not null)
+        {
+            <p class="mb-0">
+                @(isLoginAddress
+                    ? Umbraco.GetDictionaryValueOrDefault("AlreadyLoggedIn", "You are already logged in.")
+                    : Umbraco.GetDictionaryValueOrDefault("NoAccess", "Your account does not have access to this page."))
+            </p>
+        }
+        else
+        {
+            if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger" role="alert">@Umbraco.GetDictionaryValueOrDefault("LoginFailed", "The username or password is not correct.")</div>
+            }
+
+            using (Html.BeginUmbracoForm<UmbLoginController>(nameof(UmbLoginController.HandleLogin), new { RedirectUrl = redirectUrl }))
+            {
+                <label class="form-label" for="username">@Umbraco.GetDictionaryValueOrDefault("Username", "Username")</label>
+                <input class="form-control mb-3" id="username" name="loginModel.Username" autocomplete="username" required />
+
+                <label class="form-label" for="password">@Umbraco.GetDictionaryValueOrDefault("Password", "Password")</label>
+                <input class="form-control mb-4" id="password" name="loginModel.Password" type="password" autocomplete="current-password" required />
+
+                <button class="btn btn-accent w-100" type="submit">@Umbraco.GetDictionaryValueOrDefault("Login", "Log in")</button>
+            }
+        }
+    </div>
+</div>

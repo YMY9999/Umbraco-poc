@@ -103,3 +103,11 @@ main { flex: 1; }
 .grid-image { margin: 0; }
 .grid-image img { width: 100%; border-radius: 1rem; }
 .grid-image figcaption { margin-top: .5rem; color: #5b6470; font-size: .9rem; }
+
+/* Login page and member icon */
+.login-card { max-width: 420px; margin-inline: auto; padding: 2rem; border-radius: 1rem; background: #fff; box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .1); }
+.login-button { margin-inline-start: .75rem; padding-inline: 1rem; }
+.member-icon { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-inline-start: .75rem; border: 0; border-radius: 50%; background: var(--accent); color: var(--brand); transition: background-color .2s; }
+.member-icon:hover, .member-icon:focus-visible { background: #fff; }
+.member-icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@media (max-width: 991.98px) { .login-button { margin-inline-start: .5rem; } .member-icon { margin: .75rem 0 0; } }

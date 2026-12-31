@@ -1,7 +1,9 @@
-﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+﻿@using Umbraco.Cms.Core.Security
+@inject IMemberManager MemberManager
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
   @{
       var home = Model.Root();
-      var menuItems = home?.Children()?.Where(x => x.IsVisible() && x is not SiteSettings) ?? [];
+      var menuItems = home?.Children()?.Where(x => x.IsVisible() && x is not SiteSettings and not LoginPage) ?? [];
   }
 
   <ul class="navbar-nav me-auto">
@@ -14,6 +16,9 @@
 
       @foreach (var item in menuItems)
       {
+          // Hide members-only pages from people who are not allowed to open them.
+          if (!await MemberManager.MemberHasAccessAsync(item.Path)) { continue; }
+
           var children = item.Children()?.Where(x => x.IsVisible()).ToList() ?? [];
           var isActive = item.IsAncestorOrSelf(Model);
 
