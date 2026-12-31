@@ -1,0 +1,12 @@
+{
+  "name": "Hide Dashboards",
+  "version": "1.0.0",
+  "extensions": [
+    {
+      "type": "backofficeEntryPoint",
+      "alias": "POC.EntryPoint.HideDashboards",
+      "name": "Hide Dashboards",
+      "js": "/App_Plugins/HideDashboards/hide-dashboards.js"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Content Stats",
+  "version": "1.0.0",
+  "extensions": [
+    {
+      "type": "dashboard",
+      "alias": "POC.Dashboard.ContentStats",
+      "name": "Content Stats Dashboard",
+      "element": "/App_Plugins/ContentStats/content-stats-dashboard.js",
+      "elementName": "content-stats-dashboard",
+      "weight": 100,
+      "meta": {
+        "label": "Content Status",
+        "pathname": "content-status"
+      },
+      "conditions": [
+        {
+          "alias": "Umb.Condition.SectionAlias",
+          "match": "Umb.Section.Content"
+        }
+      ]
+    }
+  ]
+}
