@@ -1,0 +1,43 @@
+@using POC.Controllers
+@using POC.Models
+@inherits UmbracoViewPage<FormPage>
+@{
+    Layout = "mainLayout.cshtml";
+
+    var buttonText = string.IsNullOrWhiteSpace(Model.ButtonText) ? Umbraco.GetDictionaryValueOrDefault("Send", "Send") : Model.ButtonText;
+}
+
+<section class="listing-header">
+    <div class="container">
+        <h1>@Model.Name</h1>
+    </div>
+</section>
+
+<div class="container py-5">
+    <div class="form-card">
+        @if (TempData["FormSent"] is not null)
+        {
+            <div class="alert alert-success mb-0" role="status">
+                @(string.IsNullOrWhiteSpace(Model.ThankYouMessage) ? Umbraco.GetDictionaryValueOrDefault("FormSent", "Thank you, your answers were sent.") : Model.ThankYouMessage)
+            </div>
+        }
+        else
+        {
+            if (!string.IsNullOrWhiteSpace(Model.Introduction))
+            {
+                <p class="mb-4">@Model.Introduction</p>
+            }
+
+            @* novalidate: our own error messages are shown, not the browser's. *@
+            using (Html.BeginUmbracoForm<FormSubmitController>(nameof(FormSubmitController.Submit), null, new { novalidate = "novalidate" }))
+            {
+                foreach (var field in Model.GetFields())
+                {
+                    @await Html.PartialAsync("_FormField", field)
+                }
+
+                <button class="btn btn-accent" type="submit">@buttonText</button>
+            }
+        }
+    </div>
+</div>

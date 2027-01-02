@@ -1,0 +1,61 @@
+@using POC.Models
+@inherits UmbracoViewPage<FormField>
+@{
+    var id = Model.Key.ToString();
+
+    // After an error, show what the visitor already typed.
+    var value = Context.Request.HasFormContentType ? Context.Request.Form[id].ToString() : "";
+
+    var error = ViewData.ModelState[id]?.Errors.FirstOrDefault()?.ErrorMessage;
+    var errorText = error switch
+    {
+        null => null,
+        "FieldRequired" => Umbraco.GetDictionaryValueOrDefault("FieldRequired", "This field is required."),
+        _ => Umbraco.GetDictionaryValueOrDefault("FieldInvalid", "Please enter a valid value.")
+    };
+
+    var invalidClass = error is null ? "" : "is-invalid";
+    var errorId = error is null ? null : $"{id}-error";
+    var required = Model.Required ? "true" : null;
+
+    var inputType = Model.FieldType switch { "Email" => "email", "Phone" => "tel", "Date" => "date", _ => "text" };
+    var inputMode = Model.FieldType == "Number" ? "decimal" : null;
+}
+
+<div class="mb-4">
+    @if (Model.FieldType == "Checkbox")
+    {
+        <div class="form-check">
+            <input class="form-check-input @invalidClass" type="checkbox" id="@id" name="@id" value="✓" checked="@(value != "")" aria-required="@required" aria-describedby="@errorId" />
+            <label class="form-check-label" for="@id">@Model.Label @if (Model.Required) { <span class="form-required" aria-hidden="true">*</span> }</label>
+        </div>
+    }
+    else
+    {
+        <label class="form-label" for="@id">@Model.Label @if (Model.Required) { <span class="form-required" aria-hidden="true">*</span> }</label>
+
+        if (Model.FieldType == "Long text")
+        {
+            <textarea class="form-control @invalidClass" id="@id" name="@id" rows="5" maxlength="@FormFieldExtensions.MaxLength" aria-required="@required" aria-describedby="@errorId">@value</textarea>
+        }
+        else if (Model.FieldType == "Dropdown")
+        {
+            <select class="form-select @invalidClass" id="@id" name="@id" aria-required="@required" aria-describedby="@errorId">
+                <option value="">@Umbraco.GetDictionaryValueOrDefault("Choose", "Choose…")</option>
+                @foreach (var option in Model.GetOptions())
+                {
+                    <option value="@option" selected="@(option == value)">@option</option>
+                }
+            </select>
+        }
+        else
+        {
+            <input class="form-control @invalidClass" type="@inputType" inputmode="@inputMode" id="@id" name="@id" value="@value" maxlength="@FormFieldExtensions.MaxLength" aria-required="@required" aria-describedby="@errorId" />
+        }
+    }
+
+    @if (error is not null)
+    {
+        <div class="form-error" id="@errorId">@errorText</div>
+    }
+</div>

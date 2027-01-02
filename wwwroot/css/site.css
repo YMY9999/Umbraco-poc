@@ -116,3 +116,9 @@ main { flex: 1; }
 .attachment { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1rem; padding: .7rem 1.25rem; border: 1px solid #dbe1e8; border-radius: .6rem; color: var(--brand); font-weight: 600; text-decoration: none; transition: border-color .2s, background-color .2s; }
 .attachment:hover, .attachment:focus-visible { border-color: var(--brand); background: #f3f6fa; }
 .attachment svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: #b86e0c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Form page */
+.form-card { max-width: 680px; margin-inline: auto; padding: 2rem; border-radius: 1rem; background: #fff; box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .1); }
+.form-card .form-label { color: var(--brand); font-weight: 600; }
+.form-required, .form-error { color: #b02a37; }
+.form-error { margin-top: .35rem; font-size: .9rem; }

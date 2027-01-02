@@ -1,0 +1,24 @@
+{
+  "name": "Form Answers",
+  "version": "1.0.0",
+  "extensions": [
+    {
+      "type": "dashboard",
+      "alias": "POC.Dashboard.FormAnswers",
+      "name": "Form Answers Dashboard",
+      "element": "/App_Plugins/FormAnswers/form-answers-dashboard.js",
+      "elementName": "form-answers-dashboard",
+      "weight": 90,
+      "meta": {
+        "label": "Form Answers",
+        "pathname": "form-answers"
+      },
+      "conditions": [
+        {
+          "alias": "Umb.Condition.SectionAlias",
+          "match": "Umb.Section.Content"
+        }
+      ]
+    }
+  ]
+}
