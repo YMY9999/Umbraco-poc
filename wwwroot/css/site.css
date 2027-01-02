@@ -111,3 +111,8 @@ main { flex: 1; }
 .member-icon:hover, .member-icon:focus-visible { background: #fff; }
 .member-icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 @media (max-width: 991.98px) { .login-button { margin-inline-start: .5rem; } .member-icon { margin: .75rem 0 0; } }
+
+/* Attachment on news and event pages */
+.attachment { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1rem; padding: .7rem 1.25rem; border: 1px solid #dbe1e8; border-radius: .6rem; color: var(--brand); font-weight: 600; text-decoration: none; transition: border-color .2s, background-color .2s; }
+.attachment:hover, .attachment:focus-visible { border-color: var(--brand); background: #f3f6fa; }
+.attachment svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: #b86e0c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

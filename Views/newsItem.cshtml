@@ -18,4 +18,6 @@
 
     <p class="lead">@Model.Summary</p>
     @Model.BodyText
+
+    @await Html.PartialAsync("_Attachment", Model)
 </article>

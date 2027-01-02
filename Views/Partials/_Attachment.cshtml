@@ -1,0 +1,8 @@
+@inherits UmbracoViewPage<IArticleContent>
+@if (Model.Attachment is not null)
+{
+    <a class="attachment" href="@Model.Attachment.Url()" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" /></svg>
+        @Umbraco.GetDictionaryValueOrDefault("DownloadAttachment", "Download attachment")
+    </a>
+}
